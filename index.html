@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume Maker</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:light}
+body{font:16px/1.5 Calibri,Carlito,system-ui,sans-serif;background:#eef6fb;color:#243746;padding:16px}
+.wrap{max-width:1100px;margin:auto;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.box{background:#fff;border-radius:8px;padding:20px}
+h1{font-size:1.5rem;color:#1d4461}
+label{display:block;font-weight:700;margin-top:12px}
+input,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #bdd3e3;border-radius:6px;padding:9px;margin-top:3px}
+textarea{min-height:92px}
+button{font:inherit;font-weight:700;padding:10px 16px;border:1px solid #2f6f99;border-radius:6px;background:#fff;color:#2f6f99;margin:10px 6px 0 0}
+button.on{background:#2f6f99;color:#fff}
+.hint{font-size:.9rem;color:#5a6c7b}
+#cv{color:#111;overflow-wrap:anywhere}
+#cv h2{font-size:2rem;color:#1d4461;line-height:1.2}
+#cv h3{font-size:1.05rem;color:#1d4461;border-bottom:2px solid #8cc4e8;margin:18px 0 8px}
+#cv h4{font-size:1rem;margin-top:8px;break-after:avoid}
+#cv ul{padding-left:20px}
+:root{--a:#2f6f99}
+.wrap>.box{box-shadow:0 8px 24px #1d446118;border-radius:14px}
+.edit{border-top:8px solid var(--a)}
+input:focus,textarea:focus{outline:3px solid #8cc4e8}
+button{border-radius:30px;border-color:var(--a);color:var(--a);cursor:pointer}
+button.on{background:var(--a);color:#fff}
+.tools{background:#f3f8fc;border-radius:10px;padding:4px 14px 14px;margin-top:14px}
+input[type=range]{padding:0;border:0;accent-color:var(--a)}
+.sw{width:38px;height:38px;padding:0;border:3px solid #fff;outline:1px solid #bdd3e3}
+.sw.sel{outline:3px solid #243746}
+#cv{border-top:10px solid var(--a);width:100%;justify-self:center}
+#cv h2,#cv h3,#cv h4{color:var(--a)}
+#cv h3{border-color:var(--a)}
+@media print{#cv{border:0;box-shadow:none;max-width:none!important;min-height:0!important}}
+@page{margin:14mm}
+@media print{body{background:#fff;padding:0}.edit{display:none}.wrap{display:block}.box{padding:0}}
+body{padding:0}
+.top{background:linear-gradient(120deg,#1d4461,var(--a));color:#fff;text-align:center;padding:30px 16px}
+.top h1{color:#fff;font-size:2.2rem}
+.wrap{padding:20px 12px}
+.foot{background:#1d4461;color:#fff;text-align:center;padding:20px}
+#form{display:grid;gap:10px;margin-top:12px}
+#form label{border:1px solid #cfe0ed;border-left:5px solid var(--a);border-radius:8px;padding:10px;margin:0;background:#f8fbfe}
+#cv{padding:0;overflow:hidden;border:0}
+.cvh{background:var(--a);color:#fff;padding:24px 18px}
+#cv .cvh h2{color:#fff}
+.cols{display:grid;grid-template-columns:34% minmax(0,1fr)}
+.side{background:#eef5fa;padding:4px 12px 16px}
+.main{padding:4px 14px 16px}
+#cv h3{border:0;background:#fff;border-left:5px solid var(--a);padding:4px 8px;margin:16px 0 8px;font-size:1em}
+.main h3{background:#eef5fa!important}
+.card{border:1px solid #d5e4ef;border-radius:8px;padding:2px 10px 10px;margin-bottom:8px;break-inside:avoid}
+.side ul{list-style:none;padding:0!important}
+.side li{background:#fff;border:1px solid #d5e4ef;border-radius:6px;padding:3px 8px;margin-bottom:5px}
+.cvf{border-top:6px solid var(--a);background:#eef5fa;text-align:center;padding:8px;font-size:.85em}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top,.foot{display:none}.wrap{padding:0}#cv{overflow:visible}}
+:root{--a:#146c63}
+body{background:#fbf8f3}
+.top{background:#fff;color:#146c63;padding:14px;border-bottom:1px solid #e8e0d2}
+.top h1{color:#146c63;font:700 1.8rem Georgia,serif}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+nav a{padding:8px 16px;border-radius:8px;color:#243746;text-decoration:none;font-weight:700}
+nav a.on{background:#146c63;color:#fff}
+.wrap{display:block;max-width:760px}
+.view{display:none}.view.on{display:block}
+#home{text-align:center}
+#home h2{font:700 2rem/1.25 Georgia,serif;margin:18px 0 10px}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:22px 0}
+.steps div{background:#fff;border:1px solid #e8e0d2;border-radius:14px;padding:18px}
+.go{display:inline-block;background:#146c63;color:#fff;padding:12px 24px;border-radius:8px;font-weight:700;text-decoration:none;margin-top:8px}
+.foot,.cvf{background:#12443f}.cvf{color:#fff;border:0}
+.side,.main h3{background:#f4efe6!important}
+#form label{background:#fffdf9;border-color:#e8e0d2}
+#download{text-align:center}#cv{text-align:left;margin-bottom:8px}
+@media print{body{background:#fff}.view{display:none!important}#download{display:block!important}#download>:not(#cv){display:none}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Resume Maker</h1><nav><a href="#home">Home</a><a href="#details">My details</a><a href="#download">Download</a></nav></header>
+<div class="wrap">
+  <section class="view" id="home">
+    <h2>Build a clean one-page resume</h2>
+    <p>Made for freshers and experienced professionals.</p>
+    <div class="steps"><div><h3>1. Choose</h3><p>Fresher or experienced.</p></div><div><h3>2. Fill</h3><p>Add your details in simple boxes.</p></div><div><h3>3. Download</h3><p>Save your resume as a PDF.</p></div></div>
+    <a class="go" href="#details">Start my resume</a>
+  </section>
+  <div class="box edit view" id="details">
+    <h1>Your details</h1>
+    <p class="hint">Type your details. Your resume updates as you type and is saved only in this browser.</p>
+    <button id="fresher">Fresher</button><button id="experienced">Experienced</button>
+    <div id="form"></div>
+    <button id="clear">Clear all</button> <a class="go" href="#download">Next: see my resume</a>
+  </div>
+  <section class="view" id="download">
+    <div class="box" id="cv"></div>
+    <button class="on" id="print">Download PDF</button> <a class="go" href="#details">Edit details</a>
+  </section>
+</div>
+<footer class="foot">Free resume maker. Your details stay in your browser.</footer>
+<script>
+const block="First line: title\nSecond line: place and dates\nThen one point per line.\nLeave an empty line between two entries.";
+const fields=[
+ ["name","Full name","Your Name"],
+ ["role","Job title or target job","Production Trainee"],
+ ["phone","Phone",""],["email","Email",""],["city","City",""],["link","LinkedIn or portfolio link",""],
+ ["summary","Profile summary","2 or 3 lines about your strengths and goal",1],
+ ["experience","Work experience",block,1],
+ ["internship","Internships and training",block,1],
+ ["projects","Projects",block,1],
+ ["education","Education",block,1],
+ ["skills","Skills","One per line, for example: MS Excel",1],
+ ["certificates","Certificates and achievements","One per line",1],
+ ["languages","Languages","One per line",1]];
+const titles=Object.fromEntries(fields.map(f=>[f[0],f[1]]));
+const order={fresher:["summary","education","skills","internship","projects","certificates","languages"],
+ experienced:["summary","experience","skills","projects","education","certificates","languages"]};
+let data={},mode="fresher";
+try{const s=JSON.parse(localStorage.getItem("resume"));if(s){data=s.data;mode=s.mode}}catch(e){}
+const $=id=>document.getElementById(id);
+function el(tag,text,parent){const n=document.createElement(tag);n.textContent=text;parent.appendChild(n);return n}
+for(const [key,label,ph,big] of fields){
+  const l=el("label",label,$("form"));l.id="l-"+key;
+  const i=el(big?"textarea":"input","",l);
+  i.placeholder=ph;i.value=data[key]||"";
+  i.oninput=()=>{data[key]=i.value;draw()};
+}
+function draw(){
+  const cv=$("cv");cv.textContent="";
+  const v=k=>(data[k]||"").trim();
+  const head=el("div","",cv);head.className="cvh";
+  el("h2",v("name")||"Your Name",head);el("p",v("role"),head);
+  const cols=el("div","",cv);cols.className="cols";
+  const side=el("div","",cols),main=el("div","",cols);side.className="side";main.className="main";
+  el("h3","Contact",side);
+  const contact=el("ul","",side);
+  ["phone","email","city","link"].map(v).filter(Boolean).forEach(x=>el("li",x,contact));
+  for(const k of order[mode]){
+    if(!v(k))continue;
+    const list=["skills","certificates","languages"].includes(k),to=list?side:main;
+    el("h3",titles[k],to);
+    if(k==="summary"){el("p",v(k),to)}
+    else if(list){
+      const u=el("ul","",to);v(k).split("\n").filter(x=>x.trim()).forEach(x=>el("li",x,u));
+    }else{
+      for(const entry of v(k).split(/\n\s*\n/)){
+        const [t,sub,...points]=entry.trim().split("\n");
+        const card=el("div","",to);card.className="card";
+        el("h4",t,card);if(sub)el("p",sub,card);
+        if(points.length){const u=el("ul","",card);points.forEach(x=>el("li",x,u))}
+      }
+    }
+  }
+  const end=el("div",v("name")||"Your Name",cv);end.className="cvf";
+  for(const f of fields.slice(6))$("l-"+f[0]).hidden=!order[mode].includes(f[0]);
+  for(const m in order)$(m).className=m===mode?"on":"";
+  try{localStorage.setItem("resume",JSON.stringify({data,mode}))}catch(e){}
+}
+for(const m in order)$(m).onclick=()=>{mode=m;draw()};
+$("print").onclick=()=>window.print();
+$("clear").onclick=e=>{
+  if(e.target.textContent==="Clear all"){e.target.textContent="Tap again to clear";return}
+  data={};document.querySelectorAll("#form input,#form textarea").forEach(i=>i.value="");
+  e.target.textContent="Clear all";draw();
+};
+draw();
+function show(){
+  const id=["details","download"].includes(location.hash.slice(1))?location.hash.slice(1):"home";
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id===id));
+  document.querySelectorAll("nav a").forEach(x=>x.className=x.hash==="#"+id?"on":"");
+  scrollTo(0,0);
+}
+onhashchange=show;show();
+onbeforeprint=()=>{const c=$("cv");c.style.width="680px";c.style.zoom=Math.min(1,980/c.scrollHeight)};
+onafterprint=()=>{const c=$("cv");c.style.width="";c.style.zoom=""};
+</script>
+</body>
+</html>
